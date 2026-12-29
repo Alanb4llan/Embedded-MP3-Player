@@ -1,0 +1,16 @@
+partdown 3
+part "USB-C socket" {
+  material "304 stainless"
+  color "#b9bdc1"
+  bought
+  designation "USB-C socket with 16 pins, HRO TYPE-C-31-M-12 land pattern, Electrokit"
+  // rough: general USB-C receptacle size
+  sketch plan on xy(0.7 mm) { shell = slot(from: [-2.9 mm, -6.2 mm], to: [2.9 mm, -6.2 mm], width: 3.16 mm) }
+  shell = extrude(plan, 7.35 mm)
+  sketch mouth_plan on shell.start { mouth = slot(from: [-2.9 mm, 6.2 mm], to: [2.9 mm, 6.2 mm], width: 2.6 mm) }
+  mouth = cut(mouth_plan, depth: 6 mm)
+  sketch tongue_plan on xy(1.2 mm) { tongue = rect(6.6 mm, 0.7 mm, center: [0, -6.2 mm]) }
+  tongue = extrude(tongue_plan, 6 mm)
+  color tongue "#2b2b2e"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

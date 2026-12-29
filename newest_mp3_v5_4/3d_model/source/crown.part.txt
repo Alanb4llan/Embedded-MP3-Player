@@ -1,0 +1,13 @@
+partdown 3
+part "Dial wheel" {
+  material "PA12"
+  color "#1f6fff"
+  bought
+  designation "Wheel of the XKB TM-2011 (comes fitted, black)"
+  // Sizes from the maker's drawing: half wheel, 10.25 radius, 7 thick
+  sketch plan on xy { rim = (circle(d: 20.5 mm) - circle(d: 16.5 mm)) & rect(10.25 mm, 20.5 mm, center: [5.125 mm, 0])
+    web = (circle(d: 20 mm) - circle(d: 13.2 mm)) & rect(5.58 mm, 13.6 mm, center: [7.46 mm, 0])
+    wheel = rim + web - spin(circle(d: 0.8 mm, center: [10.45 mm, 0]), count: 40) }
+  wheel = extrude(plan, 7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

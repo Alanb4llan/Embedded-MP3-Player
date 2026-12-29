@@ -1,0 +1,84 @@
+partdown 3
+part "Front shell" {
+  material "PETG"
+  color "#1b1e24"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  use back = part("back.part")
+  param depth: length = 11 mm in 11..14 mm "Total thickness"
+  // Lines up with the lit area of the Waveshare 1.3 inch screen
+  param window_z: length = 73.7 mm in 70..85 mm "Height of window center"
+  // From the maker's drawing of the Bossard BN1054 M2 insert
+  param insert_hole: length = 3.1 mm in 2.8..3.4 mm "Hole for M2 insert"
+  let width = back.width
+  let tall = back.tall
+  let r = back.corner_r
+  let seam = back.seam_y
+  // why: the front is 1.75 thick so a thumb press stays clear of the battery
+  let inside = depth - 1.75 mm
+  // Middle of the dial wheel
+  let dial_at = back.dial_at
+
+  // Face and side walls, from the seam forward
+  sketch outline_plan on xz(seam) { outline = rect(width, tall, center: [0, tall / 2], corner: r) }
+  slab = extrude(outline_plan, depth - seam)
+  // Soft front edge
+  front_edge = fillet(edges(slab.end, slab.sides), 2 mm)
+  // Room for the parts on the board
+  sketch room_plan on xz(inside) { room = rect(width - 4 mm, tall - 4 mm, center: [0, tall / 2], corner: r - 2 mm) }
+  room = cut(room_plan, depth: inside - seam)
+  // Extra thickness over the battery, 2.5 in all, joined to the side wall and both bars
+  // why: stiffer under a hard press, and still over 1 clear of the battery
+  param battery_front: length = 2.5 mm in 1.75..2.75 mm "Front thickness over battery"
+  sketch battery_pad_plan on xz(depth - battery_front) { battery_pad = rect(34.5 mm, 43.2 mm, center: [-12.45 mm, 37.1 mm]) }
+  battery_pad = extrude(battery_pad_plan, battery_front - 1.5 mm)
+  // Tongue that drops into the back shell's groove
+  sketch tongue_plan on xz(seam - 1.2 mm) { tongue = rect(width - 2.1 mm, tall - 2.1 mm, center: [0, tall / 2], corner: r - 1.05 mm) - rect(width - 4 mm, tall - 4 mm, center: [0, tall / 2], corner: r - 2 mm) }
+  tongue = extrude(tongue_plan, 1.6 mm)
+  // Corner bosses for the heat-set inserts, which press the board onto the back shell's posts
+  sketch boss_plan on xz(4.6 mm) { bosses = repeat(rect(7.6 mm, 7.2 mm, corner: 3 mm), at: back.corners) & rect(width - 4.3 mm, tall - 4.3 mm, center: [0, tall / 2], corner: r - 2.15 mm) }
+  bosses = extrude(boss_plan, inside - 4.35 mm)
+  // why: deep enough that an M2 x 8 screw ends well short of the front face
+  insert_holes = hole(bosses.start, at: back.screws, d: insert_hole, depth: 4.4 mm)
+  // Bars that stop the board bowing toward the front
+  // why: 0.2 clear of the board, so only the four screws clamp it
+  sketch hold_plan on xz(4.8 mm) { holds = rect(1.9 mm, 1.8 mm, center: [-22.15 mm, 3.6 mm]) + rect(2.1 mm, 5 mm, center: [22.05 mm, 5.4 mm]) + rect(2.1 mm, 3.8 mm, center: [-22.05 mm, 91.2 mm]) + rect(2.1 mm, 5 mm, center: [22.05 mm, 90.6 mm]) + rect(1.7 mm, 3 mm, center: [28.75 mm, 40.3 mm]) + rect(2.4 mm, 5 mm, center: [-28.6 mm, 66.5 mm]) }
+  holds = extrude(hold_plan, inside - 4.6 mm)
+  // Bars beside and above the battery, level with the corner bosses so they rest on the board
+  // why: a thumb press on the front goes into the board and not into the battery
+  sketch battery_bar_plan on xz(4.6 mm) { battery_bar_side = rect(1.4 mm, 40 mm, center: [4.1 mm, 37 mm])
+    battery_bar_top = rect(33 mm, 1.2 mm, center: [-13 mm, 58.1 mm]) }
+  battery_bars = extrude(battery_bar_plan, inside - 4.4 mm)
+  // Stop beside the board's left edge, so pushing the dial doesn't slide the board
+  sketch stop_plan on xz(4 mm) { stop = rect(0.6 mm, 8 mm, center: [-29.4 mm, 79 mm]) }
+  press_stop = extrude(stop_plan, inside - 3.8 mm)
+  // Ribs that locate the screen module by its edges
+  sketch rib_plan on xz(6.7 mm) { ribs = rect(1.2 mm, 6.5 mm, center: [-22.2 mm, 83 mm]) + rect(1.2 mm, 3 mm, center: [-22.2 mm, 66 mm]) + rect(1.2 mm, 4.6 mm, center: [18.8 mm, 62.3 mm]) }
+  ribs = extrude(rib_plan, inside - 6.5 mm)
+  // Screen window in the top third, flared so the edge doesn't shade the pixels
+  sketch window_plan on slab.end { window = rect(31 mm, 16.5 mm, center: [0, window_z], corner: 1 mm) }
+  window = cut(window_plan)
+  window_flare = chamfer(edges(window.walls, slab.end), 0.8 mm)
+  // USB-C mouth, open to the seam so the board drops in
+  sketch usb_plan on xz(8.1 mm) { mouth = rect(9.6 mm, 4 mm, center: [0, 1 mm]) }
+  usb_mouth = cut(usb_plan, depth: 6 mm)
+  // Room for the board's bottom tab that carries the socket
+  sketch usb_tab_plan on xz(4.7 mm) { tab_room = rect(11.4 mm, 1 mm, center: [0, 2 mm]) }
+  usb_tab_room = cut(usb_tab_plan, depth: 0.7 mm)
+  sketch usb_tongue_plan on xz(4 mm) { tongue_gap = rect(13.4 mm, 1.4 mm, center: [0, 1.7 mm]) }
+  usb_tongue_gap = cut(usb_tongue_plan, depth: 1.4 mm)
+  // Slot for the thumbwheel, open to the seam; the back shell has the rest of it
+  sketch dial_plan on yz(29.2 mm) { slot = rect(7.55 mm, 17 mm, center: [-6.275 mm, dial_at[1]]) }
+  dial_slot = cut(dial_plan, depth: 6 mm, both: true)
+  // Thinner front over the wheel, so it swings free
+  sketch swing_plan on xz(10.05 mm) { swing = rect(11.1 mm, 21.8 mm, center: [23.55 mm, dial_at[1]]) }
+  swing_room = cut(swing_plan, depth: 0.9 mm)
+  // The slot's front edge is cut back, so no sharp sliver is left
+  sketch lip_plan on slab.end { lip = rect(2.6 mm, 17 mm, center: [31.3 mm, dial_at[1]]) }
+  dial_lip = cut(lip_plan, depth: 3 mm)
+
+  frame insert_seats = axis(insert_holes, at: bosses.start)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(slab.end, at: [26 mm, 40 mm])
+  check min_wall >= 0.8 mm
+}

@@ -1,0 +1,46 @@
+partdown 3
+assembly "MagSafe MP3 player" {
+  use back = part("back.part")
+  use front = part("front.part")
+  use liner = part("liner.part")
+  use magnets = part("magnets.part")
+  use magnet_bar = part("magnet_bar.part")
+  use battery = part("battery.part")
+  use board = part("board.part")
+  use radio = part("radio.part")
+  use usb = part("usb.part")
+  use card = part("card.part")
+  use memory_card = part("memory_card.part")
+  use spacer = part("spacer.part")
+  use screen = part("screen.part")
+  use encoder = part("encoder.part")
+  use crown = part("crown.part")
+  use inserts = part("insert.part", copies: 4)
+  use screws = part("screw.part", copies: 4)
+  joint hold_back = fixed(world, back.seat, same_way: true)
+  joint hold_front = fixed(back.seat, front.seat, same_way: true)
+  joint hold_liner = fixed(back.seat, liner.seat, same_way: true)
+  joint hold_magnets = fixed(back.seat, magnets.seat, same_way: true)
+  joint hold_magnet_bar = fixed(back.seat, magnet_bar.seat, same_way: true)
+  joint hold_battery = fixed(back.seat, battery.seat, same_way: true)
+  joint hold_board = fixed(back.seat, board.seat, same_way: true)
+  joint hold_radio = fixed(back.seat, radio.seat, same_way: true)
+  joint hold_usb = fixed(back.seat, usb.seat, same_way: true)
+  joint hold_card = fixed(back.seat, card.seat, same_way: true)
+  joint hold_memory_card = fixed(card.seat, memory_card.seat, same_way: true)
+  joint hold_spacer = fixed(back.seat, spacer.seat, same_way: true)
+  joint hold_screen = fixed(back.seat, screen.seat, same_way: true)
+  // The wheel tilts 24 degrees up or down and springs back; pushing it toward the screen presses its button
+  frame dial_place = place(origin: [back.dial_at[0], -2.65 mm, back.dial_at[1]], z: [0, -1, 0], x: [1, 0, 0])
+  joint turn_crown = revolute(dial_place, crown.seat, same_way: true, limit: -24..24 deg)
+  joint hold_encoder = fixed(back.seat, encoder.seat, same_way: true)
+  joint hold_inserts = fixed(front.insert_seats, inserts.seat, same_way: true)
+  joint hold_screws = fixed(back.screw_seats, screws.seat, same_way: true)
+  fit insert_press = pressed(inserts, front, by: 0.12 mm)
+  fit screw_threads = threaded(screws, inserts)
+  check no_collisions(sweep: [turn_crown])
+  check clearance(battery, magnets) >= 0.6 mm
+  check clearance(battery, board) >= 0.45 mm
+  check clearance(battery, front) >= 1 mm
+  check clearance(screws, battery) >= 5 mm
+}

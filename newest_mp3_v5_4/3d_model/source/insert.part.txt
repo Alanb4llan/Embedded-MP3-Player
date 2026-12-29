@@ -1,0 +1,10 @@
+partdown 3
+part "M2 heat-set insert" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "Bossard BN1054 M2 heat-set insert, 4.1 mm long, 3.3 mm outside, Electrokit"
+  sketch plan on xy { ring = circle(d: 3.3 mm) - circle(d: 1.6 mm) }
+  body = extrude(plan, 4.1 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

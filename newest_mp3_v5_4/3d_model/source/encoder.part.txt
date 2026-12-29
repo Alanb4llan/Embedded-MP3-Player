@@ -1,0 +1,16 @@
+partdown 3
+part "Thumbwheel switch" {
+  material "PA12"
+  color "#3a3d42"
+  bought
+  designation "XKB TM-2011 thumbwheel switch, tilts up and down and presses in, Electrokit 41035343"
+  // Sizes from the maker's drawing: 11.8 wide, 2.5 high. Soldered to the main board
+  sketch plan on xz(4.6 mm) { block = rect(5.55 mm, 11.8 mm, center: [21.275 mm, 76 mm])
+    dome = circle(d: 11.6 mm, center: [23.05 mm, 76 mm]) & rect(6 mm, 12 mm, center: [26.05 mm, 76 mm])
+    outline = block + dome }
+  body = extrude(plan, 2.5 mm)
+  // Two pegs that sit in the board
+  sketch peg_plan on xz(4.1 mm) { pegs = circle(d: 0.9 mm, center: [22.6 mm, 73.5 mm]) + circle(d: 0.9 mm, center: [22.6 mm, 78.5 mm]) }
+  pegs = extrude(peg_plan, 0.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

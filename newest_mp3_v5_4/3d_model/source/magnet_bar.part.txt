@@ -1,0 +1,11 @@
+partdown 3
+part "Alignment magnet" {
+  material "Neodymium" (density: 0.0075 g/mm3)
+  color "#b8bcc2"
+  bought
+  designation ""
+  // rough: common kit sizes, not a datasheet
+  sketch plan on xz(0.6 mm) { bar = rect(5 mm, 16 mm, center: [0, 19 mm]) }
+  set = extrude(plan, 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

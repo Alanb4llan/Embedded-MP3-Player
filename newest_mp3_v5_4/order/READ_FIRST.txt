@@ -1,0 +1,140 @@
+MP3 player v5.4 - read before ordering or soldering
+
+NOT BUILT OR TESTED YET. A qualified person must check the battery and
+charging circuit (schematic blocks 1, 2, 6 and 8) before anything is ordered.
+
+NEW SINCE v5.3
+  - The ESP32 pins are chosen so the wires stay short. MOST PIN NUMBERS
+    HAVE CHANGED: use the table under SOFTWARE PINS.
+  - Many small parts sit in a new place. Use the v5.4 assembly sheet.
+  - The ground at the USB-C corner now has a wide connection to the rest.
+  - C21 (10 uF) is new: steadier 5 V for the EarPods.
+  - R25 is 8.2k and R26 is gone. Same 5.2 V with one part less.
+  - R28 and R29 (22k) are new: they hold two unused memory card pins steady.
+  - R19 and R20 are 220k.
+  - The board has four filled corners with a 2.4 mm hole in each. The four case
+    screws now go through the board and clamp it. They must be M2 x 8 mm, not
+    6 mm. This board does not fit a case printed for an earlier version.
+  - RESET and BOOT are small buttons now (SW2, SW3), not solder pads.
+  All connectors sit where they did.
+
+BEFORE ORDERING
+  1. Let someone at the lab check the battery part: schematic blocks 1, 2, 6
+     and 8, and FIRST POWER-UP below.
+  2. The battery (Electrokit 41033094) was out of stock on 24 Dec 2026, with
+     15 Jan 2027 as the estimate.
+  Done on 29 Dec 2026 (after the RESET and BOOT buttons): ERC and DRC in KiCad 10, 0 errors. The warnings are
+  about silkscreen text and library symbols that have the same pins.
+  Optional: an EarPods test on an ESP32-S3 dev board. Another ESP32-S3 project
+  lists these EarPods as tested (see SOUND FROM THE EARPODS), so it is no
+  longer a must.
+
+BOARD   58 x 91 mm, 2 layers, 1.0 mm thick (not the usual 1.6), order 5.
+        Upload mp3_v5_4_gerbers.zip.
+
+SCREEN  Take off the plug socket and the four brass legs on the back.
+        Leave the small resistors as they are (4-wire SPI is the factory setting).
+        Measure the module: the case assumes 3.1 mm for board plus glass and
+        at most 1.3 mm of parts on the back.
+        Solder it with 7 bare pins (pull the plastic strip off the header).
+        It stands 1.4 mm above the main board on the printed spacer.
+        Trim all pins on the phone side to 1 mm or less.
+
+USB-C   No tape needed under the socket any more: no 5 V or signal copper runs
+        under its metal shell on the parts side.
+
+BATTERY The battery comes with a BEC plug. The closed case has no room for a
+        plug (a mated pair is about 23 x 4 mm), so in the finished player the
+        wires are soldered straight to J1.
+        Cut the plug off one wire at a time and tape each end at once. The two
+        bare ends must never touch, and never cut both wires together.
+        Red wire = +, black wire = -. Check with a multimeter first: some
+        packs have the colours the other way round. + goes to the square hole.
+        Solder it last, with USB unplugged.
+        The heat sensor bead (J2) rests against the battery.
+        While testing with the case open you can keep the plug: solder a short
+        lead with the other half of a BEC set to J1 (0.25 mm2 wire).
+
+SCREWS  Four M2 x 8 mm countersunk, from the back: through the back shell, then
+        the board, into the brass inserts in the front shell. Tighten them a
+        little at a time, crosswise, and stop as soon as they are snug.
+
+MEMORY CARD
+        Sealed inside. Turn the player off, undo the 4 screws, lift the front
+        and push the card: it slides out to the right. Click it back in before
+        closing.
+
+JP1     Bridge only while programming; remove afterwards or it never turns off.
+SW2/SW3 Two small buttons on the board, inside the case: RESET and BOOT.
+
+FOUR PARTS FROM ANOTHER SHOP
+        F1 (1206L075/16WR), U4 (MCP1640T-I/CHY), L1 (Wurth 744031004) and
+        SW2/SW3 (Omron B3U-1000P) are ordered elsewhere. Mouser or DigiKey.
+        MCP1640BT-I/CHY also works. Do NOT buy MCP1640C or MCP1640D: they let
+        battery power through when they are switched off.
+        Check stock before ordering anything else.
+
+FIRST POWER-UP (before the battery is connected)
+  1. No power. From TP7 (GND) to TP3, TP4, TP5 and TP6: none may be a short.
+     Across J2: about 10k with the heat sensor fitted, very roughly 200k
+     without it (that is R27).
+  2. Lab supply at 3.8 V, limited to 200 mA, on J1. No battery, no USB.
+     TP3 shows about 3.8 V.
+  3. Hold the wheel in: TP4 shows about 3.8 V and TP5 shows 3.3 V.
+  4. Load software that sets 5V_ON high. Keep USB unplugged and use a 3.3 V
+     serial adapter: its RX to TP1, its TX to TP2, GND to TP7. Bridge JP1,
+     hold SW3 (BOOT) and press SW2 (RESET) to start loading.
+     TP6 should then show about 5.2 V. Check this before the EarPods go in.
+  5. Take the supply away. Check the battery's polarity with a multimeter, then
+     connect it with USB unplugged.
+  6. Stay with it for the whole first charge. It should take about 245 mA and
+     end at 4.20 V on TP3. Unplug if the battery gets warm or swells.
+
+SOUND FROM THE EARPODS (software)
+  - The EarPods use USB Audio 2.0. Espressif's own usb_host_uac driver only
+    handles 1.0, so it won't work with them.
+  - Example made for them: main/audio/audio_output_usb_host.c in
+    github.com/wasdwasd0105/airplay-esp32-usb (licence: non-commercial use).
+  - Settings: CONFIG_USB_HOST_CONTROL_TRANSFER_MAX_SIZE=1024 and
+    CONFIG_USB_HOST_HW_BUFFER_BIAS_PERIODIC_OUT=y.
+  - Order: set the sample rate (44.1 kHz), claim the interface, start sending
+    silence, send SET_INTERFACE yourself, then unmute and set the volume.
+    Without SET_INTERFACE there is no sound and no error message.
+  - Start at a low volume, and don't wear them for the first test.
+  - Their buttons arrive as HID reports. Second byte: 0x01 = centre button,
+    0x02 = volume up, 0x04 = volume down.
+
+SOFTWARE RULES
+  - Keep Wi-Fi and Bluetooth off (the 3.3 V part gives 250 mA at most).
+  - Never switch 5V_ON on while VBUS_DET says a charger is connected. Read
+    VBUS_DET with the ADC: 4.75 V at the port gives only 2.4 V on the pin.
+  - Earphone power: plan for 150 mA at most (small battery).
+    5V_ON high = earphone power on. It is off by itself at start-up.
+    Switch it off when the EarPods are unplugged.
+  - Finding the EarPods: set IO16 and IO15 high, then read IO8 and IO18 with
+    the ADC. Both near 0.6 V = nothing there. One near 0.35 V = EarPods, so
+    5V_ON may go high. Make IO16 and IO15 inputs again
+    while charging.
+  - Turn off, or idle, when a charger is connected. Otherwise charging never
+    finishes cleanly.
+  - Hold the wheel in for 3 s to turn off: set PWR_HOLD low.
+  - Use the watchdog: a crash that resets the ESP32 also turns the player off,
+    but a program that hangs keeps it on and drains the battery.
+  - Turn on the internal pull-ups for IO7, IO9 and IO17 (the wheel).
+  - Battery level: read VBAT_SENSE (half the battery voltage, ESP32 pin IO14)
+    with 5V_ON off, and average many readings.
+  - Turn the player off when the battery drops to about 3.4 V (VBAT_SENSE about
+    1.7 V), and only switch 5V_ON on above about 3.6 V. Lower than that the
+    3.3 V supply starts to sag. These limits come from a simulation.
+  - VBUS_DET also sees the player's own 5 V. While 5V_ON is high it can't tell
+    you whether a charger is connected.
+  - Charging pauses by itself when the battery is near 3 C or 39 C.
+
+SOFTWARE PINS (ESP32-S3 GPIO numbers)
+  Screen       CLK IO47, DIN IO21, CS IO38, DC IO40, RST IO41
+  Memory card  CS IO10, MOSI IO11, SCK IO12, MISO IO13
+  Wheel        WHEEL_A IO9, WHEEL_B IO17, press PLAY_N IO7
+  Power        PWR_HOLD IO48, 5V_ON IO42
+  Measuring    VBAT_SENSE IO14, VBUS_DET IO2, CC1_S IO8, CC2_S IO18
+  Finding EarPods  CC1_RP IO16, CC2_RP IO15
+  USB          D- IO19, D+ IO20

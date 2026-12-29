@@ -1,0 +1,13 @@
+partdown 3
+part "Screen spacers" {
+  material "PETG"
+  color "#2c313a"
+  made by print
+  or made by cut, material "Polycarbonate"
+  // One frame that carries the screen module 1.4 mm above the board, so a press doesn't reach the solder pins
+  sketch plan on xz(4.6 mm) { outline = rect(38.6 mm, 25.6 mm, center: [-1.7 mm, 72.1 mm], corner: 1 mm) - rect(33.6 mm, 25.6 mm, center: [-1.7 mm, 75 mm]) }
+  // why: open at the top for the screen's pins
+  frame_strip = extrude(plan, 1.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(frame_strip.start, at: [0, 60.5 mm])
+}

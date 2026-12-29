@@ -1,0 +1,12 @@
+partdown 3
+part "microSD card" {
+  material "ABS"
+  color "#ff5a3c"
+  bought
+  designation "Any microSD card, 15 x 11 mm. Sealed inside; open the case to change it"
+  // Clicked in, the end sits 0.35 from the closed wall, so it cannot come loose
+  // With the front shell off, it slides out over the back shell's lower wall
+  sketch plan on xz(5.4 mm) { outline = rect(15 mm, 11 mm, center: [21.65 mm, 50 mm], corner: 0.8 mm) }
+  card = extrude(plan, 0.7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

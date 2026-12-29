@@ -1,0 +1,55 @@
+partdown 3
+part "Circuit board" {
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#123f5c"
+  made by "PCB fabrication"
+  // Outline copied from mp3_v5_4.kicad_pcb, with the cut-outs for the battery, its heat sensor and the thumbwheel, and holes for the four case screws
+  sketch plan on xz(3.6 mm) { edge = polygon([[-29 mm, 93.5 mm], [29 mm, 93.5 mm], [29 mm, 87.3 mm], [17.95 mm, 87.3 mm], [17.95 mm, 82.7 mm], [24.4 mm, 82.7 mm], [24.8 mm, 82.3 mm], [24.8 mm, 69.7 mm], [24.4 mm, 69.3 mm], [17.95 mm, 69.3 mm], [17.95 mm, 64.9 mm], [29 mm, 64.9 mm], [29 mm, 2.5 mm], [5.4 mm, 2.5 mm], [5.4 mm, 2.15 mm], [-5.4 mm, 2.15 mm], [-5.4 mm, 2.5 mm], [-29 mm, 2.5 mm], [-29 mm, 15 mm], [-16.8 mm, 15 mm], [-16.8 mm, 11.3 mm], [-12.8 mm, 11.3 mm], [-12.8 mm, 15 mm], [3 mm, 15 mm], [3 mm, 57 mm], [-29 mm, 57 mm]])
+    pegs = circle(d: 1.05 mm, center: [22.6 mm, 73.5 mm]) + circle(d: 1.05 mm, center: [22.6 mm, 78.5 mm])
+    rounded = rect(58 mm, 91 mm, center: [0, 48 mm], corner: 4.5 mm) + rect(10.8 mm, 1 mm, center: [0, 2.65 mm])
+    screws = repeat(circle(d: 2.4 mm), at: [[-26 mm, 5.5 mm], [26 mm, 5.5 mm], [-26 mm, 90.5 mm], [26 mm, 90.5 mm]])
+    outline = (edge & rounded) - pegs - screws }
+  board = extrude(plan, 1 mm)
+  // Every small part at its place on the board, as a box of its full height
+  // D3
+  sketch chips_a_plan on xz(4.6 mm) { boxes = rect(0.95 mm, 2.8 mm, center: [-6.6 mm, 5.9 mm]) }
+  chips_a = extrude(chips_a_plan, 0.8 mm)
+  color chips_a.end "#2b2b2e"
+  // C19 R21 C14 R27 C4 R17 R28 C12 R29 R16 R10 R19 R1 R25 C8 R12 R9 C10 C2 C13 C5 C9 C11 C21 R15 C16 R13 C7
+  sketch chips_b_plan on xz(4.6 mm) { boxes = rect(2.8 mm, 0.95 mm, center: [10.5 mm, 91.1 mm]) + rect(2.8 mm, 0.95 mm, center: [-12 mm, 90.1 mm]) + rect(0.95 mm, 2.8 mm, center: [9.55 mm, 49.5 mm]) + rect(0.95 mm, 2.8 mm, center: [-5.9 mm, 11.4 mm]) + rect(2.8 mm, 0.95 mm, center: [-25.6 mm, 84.7 mm]) + rect(2.8 mm, 0.95 mm, center: [17.6 mm, 36.9 mm]) + rect(2.8 mm, 0.95 mm, center: [10.5 mm, 41.3 mm]) + rect(2.8 mm, 0.95 mm, center: [26.3 mm, 16.2 mm]) + rect(2.8 mm, 0.95 mm, center: [17.6 mm, 40.5 mm]) + rect(2.8 mm, 0.95 mm, center: [17.6 mm, 38.7 mm]) + rect(0.95 mm, 2.8 mm, center: [5.7 mm, 56.6 mm]) + rect(2.8 mm, 0.95 mm, center: [7 mm, 41.3 mm]) + rect(2.8 mm, 0.95 mm, center: [-14.6 mm, 9.6 mm]) + rect(0.95 mm, 2.8 mm, center: [-25.1 mm, 67.2 mm]) + rect(0.95 mm, 2.8 mm, center: [9.55 mm, 52.9 mm]) + rect(2.8 mm, 0.95 mm, center: [10.5 mm, 39.5 mm]) + rect(2.8 mm, 0.95 mm, center: [-12 mm, 91.9 mm]) + rect(2.8 mm, 0.95 mm, center: [14 mm, 37.7 mm]) + rect(2.8 mm, 0.95 mm, center: [-19.4 mm, 3.7 mm]) + rect(2.8 mm, 0.95 mm, center: [26.3 mm, 20 mm]) + rect(2.8 mm, 0.95 mm, center: [-25.6 mm, 79.3 mm]) + rect(2.8 mm, 0.95 mm, center: [26.3 mm, 12.6 mm]) + rect(2.8 mm, 0.95 mm, center: [26.3 mm, 14.4 mm]) + rect(0.95 mm, 2.8 mm, center: [-26.6 mm, 67.2 mm]) + rect(2.8 mm, 0.95 mm, center: [7 mm, 37.7 mm]) + rect(2.8 mm, 0.95 mm, center: [21.1 mm, 40.5 mm]) + rect(2.8 mm, 0.95 mm, center: [10.5 mm, 37.7 mm]) + rect(2.8 mm, 0.95 mm, center: [-24.7 mm, 64.6 mm]) }
+  chips_b = extrude(chips_b_plan, 0.9 mm)
+  color chips_b.end "#2b2b2e"
+  // R5 R23 R8 R11 R6 C18 C3 C6 C17 R20 C1 C15 R7 R3 R22 R4 R18 R2 R14 R24 C20
+  sketch chips_c_plan on xz(4.6 mm) { boxes = rect(2.8 mm, 0.95 mm, center: [21.1 mm, 38.7 mm]) + rect(0.95 mm, 2.8 mm, center: [-22.1 mm, 67.2 mm]) + rect(2.8 mm, 0.95 mm, center: [25.2 mm, 38.7 mm]) + rect(2.8 mm, 0.95 mm, center: [7 mm, 44.9 mm]) + rect(2.8 mm, 0.95 mm, center: [26.3 mm, 36.9 mm]) + rect(2.8 mm, 0.95 mm, center: [7 mm, 39.5 mm]) + rect(2.8 mm, 0.95 mm, center: [7 mm, 46.8 mm]) + rect(0.95 mm, 2.8 mm, center: [-22.4 mm, 70.8 mm]) + rect(2.8 mm, 0.95 mm, center: [24.7 mm, 40.5 mm]) + rect(2.8 mm, 0.95 mm, center: [7 mm, 43.1 mm]) + rect(2.8 mm, 0.95 mm, center: [-14.6 mm, 3.7 mm]) + rect(2.8 mm, 0.95 mm, center: [14 mm, 39.5 mm]) + rect(2.8 mm, 0.95 mm, center: [21.9 mm, 36.9 mm]) + rect(0.95 mm, 2.8 mm, center: [-3.6 mm, 12.6 mm]) + rect(2.8 mm, 0.95 mm, center: [-3 mm, 91.1 mm]) + rect(0.95 mm, 2.8 mm, center: [3.6 mm, 12.6 mm]) + rect(2.8 mm, 0.95 mm, center: [14 mm, 41.3 mm]) + rect(2.8 mm, 0.95 mm, center: [-9.8 mm, 6.1 mm]) + rect(2.8 mm, 0.95 mm, center: [26.3 mm, 18.2 mm]) + rect(0.95 mm, 2.8 mm, center: [-23.6 mm, 67.2 mm]) + rect(0.95 mm, 2.8 mm, center: [-22.4 mm, 74.9 mm]) }
+  chips_c = extrude(chips_c_plan, 0.9 mm)
+  color chips_c.end "#2b2b2e"
+  // F1
+  sketch chips_d_plan on xz(4.6 mm) { boxes = rect(4.05 mm, 1.75 mm, center: [-25.4 mm, 10.49 mm]) }
+  chips_d = extrude(chips_d_plan, 1.1 mm)
+  color chips_d.end "#2b2b2e"
+  // Q1 U9 D1 Q2 Q4 Q5 Q3 Q6 U6
+  sketch chips_e_plan on xz(4.6 mm) { boxes = rect(3.35 mm, 3 mm, center: [6.75 mm, 52.9 mm]) + rect(3.35 mm, 3 mm, center: [-25.6 mm, 82.1 mm]) + rect(3.35 mm, 3 mm, center: [21 mm, 62.1 mm]) + rect(3.35 mm, 3 mm, center: [-20 mm, 6.5 mm]) + rect(3.35 mm, 3 mm, center: [-16.5 mm, 91.1 mm]) + rect(3.35 mm, 3 mm, center: [-9.8 mm, 9.7 mm]) + rect(3.35 mm, 3 mm, center: [6.75 mm, 49.4 mm]) + rect(3.35 mm, 3 mm, center: [-7.5 mm, 91.1 mm]) + rect(3 mm, 3.35 mm, center: [8.9 mm, 56.6 mm]) }
+  chips_e = extrude(chips_e_plan, 1.15 mm)
+  color chips_e.end "#2b2b2e"
+  // U7 U4 U2
+  sketch chips_f_plan on xz(4.6 mm) { boxes = rect(3 mm, 3.6 mm, center: [0, 12.5 mm]) + rect(3.6 mm, 3 mm, center: [-25.2 mm, 71.2 mm]) + rect(3.6 mm, 3 mm, center: [-14.6 mm, 6.5 mm]) }
+  chips_f = extrude(chips_f_plan, 1.45 mm)
+  color chips_f.end "#2b2b2e"
+  // L1
+  sketch chips_g_plan on xz(4.6 mm) { boxes = rect(4.3 mm, 4.3 mm, center: [-26 mm, 75.8 mm]) }
+  chips_g = extrude(chips_g_plan, 1.65 mm)
+  color chips_g.end "#2b2b2e"
+  // D2
+  sketch chips_h_plan on xz(4.6 mm) { boxes = rect(6.5 mm, 3.1 mm, center: [-25 mm, 61.5 mm]) }
+  chips_h = extrude(chips_h_plan, 2.4 mm)
+  color chips_h.end "#2b2b2e"
+  // SW2 (RESET) and SW3 (BOOT), small push buttons for loading software
+  sketch chips_i_plan on xz(4.6 mm) { boxes = rect(2.5 mm, 4 mm, center: [26.3 mm, 23.15 mm]) + rect(2.5 mm, 4 mm, center: [26.45 mm, 32.9 mm]) }
+  chips_i = extrude(chips_i_plan, 1.6 mm)
+  color chips_i.end "#b9bdc1"
+  // Solder joints that stick out 1 mm on the phone side
+  sketch joints_plan on xz(2.6 mm) { joints = circle(d: 1.8 mm, center: [-26.8 mm, 13.2 mm]) + circle(d: 1.8 mm, center: [-22.6 mm, 13.2 mm]) + circle(d: 1.8 mm, center: [-11.6 mm, 13.2 mm]) + circle(d: 1.8 mm, center: [-8 mm, 13.2 mm]) + circle(d: 1.8 mm, center: [5.85 mm, 86.25 mm]) + circle(d: 1.8 mm, center: [3.31 mm, 86.25 mm]) + circle(d: 1.8 mm, center: [0.77 mm, 86.25 mm]) + circle(d: 1.8 mm, center: [-1.77 mm, 86.25 mm]) + circle(d: 1.8 mm, center: [-4.31 mm, 86.25 mm]) + circle(d: 1.8 mm, center: [-6.85 mm, 86.25 mm]) + circle(d: 1.8 mm, center: [-9.39 mm, 86.25 mm]) }
+  joints = extrude(joints_plan, 1 mm)
+  color joints "#b9bdc1"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,547 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.161",
+ "migratedFrom": "o53xws=19jbpsu",
+ "physics": 8,
+ "result": "simulated",
+ "place": "desk",
+ "design": {
+  "at": [
+   0,
+   0,
+   "109 mm - magnets_z"
+  ]
+ },
+ "let": {
+  "magnets_z": "(magnets.zmin + magnets.zmax) / 2"
+ },
+ "joints": {
+  "turn_crown": {
+   "friction": "0.002 N·m",
+   "sound": "ratchet"
+  }
+ },
+ "magnets": {
+  "magnets": {
+   "north": [
+    0,
+    1,
+    0
+   ],
+   "grade": "N35"
+  },
+  "phone_ring": {
+   "north": [
+    0,
+    1,
+    0
+   ],
+   "grade": "N35"
+  }
+ },
+ "props": {
+  "phone": {
+   "fixed": true,
+   "material": "glass",
+   "shapes": [
+    {
+     "box": [
+      "76.7 mm",
+      "8.2 mm",
+      "159.9 mm"
+     ],
+     "round": "4 mm",
+     "at": [
+      0,
+      "4.4 mm",
+      "109 mm"
+     ],
+     "color": "#6b7280",
+     "finish": "matte"
+    },
+    {
+     "box": [
+      "36 mm",
+      "2 mm",
+      "36 mm"
+     ],
+     "round": "1 mm",
+     "at": [
+      "-17 mm",
+      0,
+      "168 mm"
+     ],
+     "color": "#5b6270",
+     "finish": "gloss",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "14 mm",
+      "4 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      "-26 mm",
+      "-1 mm",
+      "177 mm"
+     ],
+     "color": "#15181c",
+     "finish": "glass",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "14 mm",
+      "4 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      "-26 mm",
+      "-1 mm",
+      "159 mm"
+     ],
+     "color": "#15181c",
+     "finish": "glass",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "14 mm",
+      "4 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      "-8 mm",
+      "-1 mm",
+      "168 mm"
+     ],
+     "color": "#15181c",
+     "finish": "glass",
+     "ghost": true
+    }
+   ]
+  },
+  "phone_ring": {
+   "fixed": true,
+   "material": "Neodymium",
+   "at": [
+    0,
+    "1.3 mm",
+    "109 mm"
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       "23 mm",
+       "-0.4 mm"
+      ],
+      [
+       "28 mm",
+       "-0.4 mm"
+      ],
+      [
+       "28 mm",
+       "0.4 mm"
+      ],
+      [
+       "23 mm",
+       "0.4 mm"
+      ]
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#8d939b",
+     "ghost": true
+    }
+   ]
+  },
+  "stand": {
+   "fixed": true,
+   "material": "oak",
+   "shapes": [
+    {
+     "box": [
+      "92 mm",
+      "46 mm",
+      "29 mm"
+     ],
+     "round": "3 mm",
+     "at": [
+      0,
+      "23.5 mm",
+      "14.5 mm"
+     ],
+     "color": "#c99a66"
+    },
+    {
+     "box": [
+      "92 mm",
+      "8 mm",
+      "95 mm"
+     ],
+     "round": "3 mm",
+     "at": [
+      0,
+      "13 mm",
+      "47 mm"
+     ],
+     "color": "#c99a66"
+    }
+   ]
+  },
+  "plug": {
+   "on": "usb",
+   "at": [
+    0,
+    "-6.2 mm",
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      "8 mm",
+      "2.4 mm",
+      "4 mm"
+     ],
+     "round": "1 mm",
+     "at": [
+      0,
+      0,
+      "-0.5 mm"
+     ],
+     "color": "#c9ccd0",
+     "finish": "metal",
+     "ghost": true
+    },
+    {
+     "box": [
+      "10.5 mm",
+      "5.4 mm",
+      "13 mm"
+     ],
+     "round": "2.4 mm",
+     "at": [
+      0,
+      0,
+      "-8 mm"
+     ],
+     "color": "#f7f7f5",
+     "ghost": true
+    }
+   ]
+  },
+  "earbuds": {
+   "material": "ABS",
+   "mass": "12 g",
+   "at": [
+    "62 mm",
+    "-62 mm",
+    "0.5 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "25 deg"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "15 mm",
+      "17 mm",
+      "15 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "8 mm"
+     ],
+     "color": "#f7f7f5"
+    },
+    {
+     "tube": [
+      [
+       0,
+       0,
+       "6 mm"
+      ],
+      [
+       0,
+       "14 mm",
+       "4 mm"
+      ],
+      [
+       0,
+       "32 mm",
+       "4 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#f7f7f5"
+    },
+    {
+     "ball": [
+      "15 mm",
+      "17 mm",
+      "15 mm"
+     ],
+     "at": [
+      "26 mm",
+      "6 mm",
+      "8 mm"
+     ],
+     "color": "#f7f7f5"
+    },
+    {
+     "tube": [
+      [
+       "26 mm",
+       "6 mm",
+       "6 mm"
+      ],
+      [
+       "26 mm",
+       "20 mm",
+       "4 mm"
+      ],
+      [
+       "26 mm",
+       "38 mm",
+       "4 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#f7f7f5"
+    },
+    {
+     "tube": [
+      [
+       0,
+       "32 mm",
+       "4 mm"
+      ],
+      [
+       "2 mm",
+       "50 mm",
+       "3 mm"
+      ],
+      [
+       "-18 mm",
+       "62 mm",
+       "3 mm"
+      ]
+     ],
+     "d": "2 mm",
+     "color": "#f7f7f5",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "26 mm",
+       "38 mm",
+       "4 mm"
+      ],
+      [
+       "18 mm",
+       "56 mm",
+       "3 mm"
+      ],
+      [
+       "-18 mm",
+       "62 mm",
+       "3 mm"
+      ]
+     ],
+     "d": "2 mm",
+     "color": "#f7f7f5",
+     "ghost": true
+    }
+   ]
+  },
+  "volume": {
+   "on": "screen",
+   "at": [
+    "-12 mm",
+    "-9.2 mm",
+    "71 mm"
+   ],
+   "scale": [
+    0.25,
+    1,
+    1
+   ],
+   "shapes": [
+    {
+     "box": [
+      "24 mm",
+      "0.2 mm",
+      "1.1 mm"
+     ],
+     "at": [
+      "12 mm",
+      0,
+      0
+     ],
+     "color": "#4da3ff",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "ropes": [
+  {
+   "path": [
+    [
+     "design",
+     0,
+     "-6.2 mm",
+     "-14 mm"
+    ],
+    [
+     "earbuds",
+     "-18 mm",
+     "62 mm",
+     "3 mm"
+    ]
+   ],
+   "length": "60 mm",
+   "color": "#f7f7f5",
+   "d": "2.2 mm"
+  }
+ ],
+ "grips": {
+  "design": {
+   "kind": "edge",
+   "at": [
+    "-29 mm",
+    "-6 mm",
+    "30 mm"
+   ],
+   "from": [
+    -1,
+    0,
+    -0.35
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "crown": {
+   "kind": "edge",
+   "at": [
+    "10.25 mm",
+    "0 mm",
+    "3.5 mm"
+   ],
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "-24 deg",
+   "9 deg"
+  ],
+  "at": [
+   "4 mm",
+   "-10 mm",
+   "100 mm"
+  ],
+  "span": "330 mm"
+ },
+ "scenes": [
+  {
+   "title": "Snap and turn",
+   "duration": "8.5 s",
+   "expect": [
+    "design on phone",
+    "travel of design under 8 mm"
+   ],
+   "inputs": [
+    "back.width <= 70 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "1 s",
+     "carry": "design",
+     "to": [
+      "-10 mm",
+      "-75 mm",
+      "56 mm"
+     ],
+     "turn": [
+      "8 deg",
+      0,
+      "-14 deg"
+     ],
+     "hold": "1.2 s",
+     "button": "Snap it on"
+    },
+    {
+     "t": "2.2 s",
+     "for": "1 s",
+     "carry": "design",
+     "to": [
+      0,
+      "-3 mm",
+      "109 mm - magnets_z"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "lift": 0
+    },
+    {
+     "t": "5 s",
+     "for": "1.8 s",
+     "drive": "turn_crown",
+     "to": "22 deg",
+     "grip": "crown",
+     "button": "Tilt it up"
+    },
+    {
+     "t": "5.2 s",
+     "for": "1.6 s",
+     "change": "volume",
+     "scale": [
+      0.85,
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

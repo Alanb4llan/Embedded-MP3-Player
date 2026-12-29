@@ -1,0 +1,52 @@
+partdown 3
+part "Back shell" {
+  material "PETG"
+  color "#14161b"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param width: length = 63 mm in 62..70 mm "Width"
+  param tall: length = 96 mm in 95..104 mm "Height"
+  param corner_r: length = 7 mm in 6..8 mm "Corner radius"
+  // Where the two shells meet, measured from the phone side
+  let seam_y = 4 mm
+  // why: the screws pass through the holes in the circuit board's corners
+  let screws = [[-26 mm, 5.5 mm], [26 mm, 5.5 mm], [-26 mm, 90.5 mm], [26 mm, 90.5 mm]]
+  let corners = [[-26.6 mm, 5.1 mm], [26.6 mm, 5.1 mm], [-26.6 mm, 90.9 mm], [26.6 mm, 90.9 mm]]
+
+  // Middle of the dial wheel: x and z, seen from the front
+  let dial_at = [23.05 mm, 76 mm]
+
+  // The flat back that sits on the phone, with the lower part of the walls
+  sketch outline_plan on xz { outline = rect(width, tall, center: [0, tall / 2], corner: corner_r) }
+  slab = extrude(outline_plan, seam_y)
+  // Soft edge toward the phone
+  back_edge = chamfer(edges(slab.start, slab.sides), 0.8 mm)
+  // Room for the battery and the board
+  sketch room_plan on xz(seam_y) { room = rect(width - 4 mm, tall - 4 mm, center: [0, tall / 2], corner: corner_r - 2 mm) }
+  room = cut(room_plan, depth: seam_y - 1.5 mm)
+  // Posts that the board's corners stand on, with the screws through them
+  // why: the board's underside is 3.6 from the phone side
+  sketch pad_plan on xz(1.4 mm) { pads = repeat(rect(7.2 mm, 7.2 mm, corner: 3 mm), at: corners) }
+  pads = extrude(pad_plan, 2.2 mm)
+  // Groove that takes the front shell's tongue
+  sketch groove_plan on xz(seam_y) { groove = rect(width - 1.8 mm, tall - 1.8 mm, center: [0, tall / 2], corner: corner_r - 0.9 mm) - rect(width - 4 mm, tall - 4 mm, center: [0, tall / 2], corner: corner_r - 2 mm) }
+  groove = cut(groove_plan, depth: 1.4 mm)
+  // Magnet pocket, closed toward the phone by a 0.6 skin
+  // rough: ring size is that of common MagSafe-style kits, measure yours
+  sketch ring_plan on xz(1.5 mm) { ring = circle(d: 56.4 mm, center: [0, 61 mm]) - circle(d: 45.6 mm, center: [0, 61 mm]) }
+  ring_pocket = cut(ring_plan, depth: 0.9 mm)
+  sketch bar_plan on xz(1.5 mm) { bar = rect(5.4 mm, 16.4 mm, center: [0, 19 mm], corner: 0.5 mm) }
+  bar_pocket = cut(bar_plan, depth: 0.9 mm)
+  // The lower part of the wheel's slot
+  // why: the wheel reaches 1.95 below the board, 0.4 above this cut
+  sketch dial_plan on yz(29.2 mm) { slot = rect(2.25 mm, 17 mm, center: [-3.375 mm, dial_at[1]]) }
+  dial_slot = cut(dial_plan, depth: 8 mm, both: true)
+  // Holes for four M2 countersunk screws, sunk so the heads stay below the phone side
+  screw_holes = hole(slab.start, at: screws, d: 2.4 mm, countersink_d: 4.2 mm)
+
+  frame screw_seats = axis(screw_holes, at: slab.start)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(slab.start, at: [0, 48 mm])
+  check min_wall >= 0.55 mm
+}

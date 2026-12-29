@@ -1,0 +1,12 @@
+partdown 3
+part "LiPo battery" {
+  color "#5d6875"
+  // rough: typical mass of this size
+  mass 12 g
+  bought
+  designation "LiPo 3.7 V 550 mAh with protection, LP503040, up to 40.5 x 30 x 5 mm, Electrokit"
+  // Leads leave at the bottom end
+  sketch plan on xz(2.2 mm) { outline = rect(30 mm, 40.5 mm, center: [-13 mm, 36.2 mm], corner: 1.5 mm) }
+  cell = extrude(plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

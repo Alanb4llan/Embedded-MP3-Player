@@ -1,1 +1,7 @@
 ﻿mp3/.history/
+
+.history/
+*.lck
+*.kicad_prl
+fp-info-cache
+/old_versions/

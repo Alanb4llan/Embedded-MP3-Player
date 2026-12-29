@@ -1,0 +1,11 @@
+partdown 3
+part "Magnet ring" {
+  material "Neodymium" (density: 0.0075 g/mm3)
+  color "#b8bcc2"
+  bought
+  designation "MagSafe-style magnet ring with alignment bar, about 56 x 46 x 0.8 mm"
+  // rough: common kit sizes, not a datasheet
+  sketch plan on xz(0.6 mm) { ring = circle(d: 56 mm, center: [0, 61 mm]) - circle(d: 46 mm, center: [0, 61 mm]) }
+  set = extrude(plan, 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

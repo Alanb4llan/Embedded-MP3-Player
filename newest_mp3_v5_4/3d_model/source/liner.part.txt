@@ -1,0 +1,31 @@
+partdown 3
+part "Battery tray" {
+  material "PETG"
+  color "#2c313a"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  // The sheet covers the magnets; glued down all round
+  sketch plan on xz(1.5 mm) { outline = rect(58.4 mm, 91.4 mm, center: [0, 48 mm], corner: 4.7 mm) - repeat(rect(7.8 mm, 7.8 mm, corner: 3 mm), at: [[-26.6 mm, 5.1 mm], [26.6 mm, 5.1 mm], [-26.6 mm, 90.9 mm], [26.6 mm, 90.9 mm]]) }
+  sheet = extrude(plan, 0.6 mm)
+  // Fence that keeps the cell off the board's edges, and ledges under the board
+  // why: the ledges end 0.3 below the board, so only the four screws clamp it
+  // why: the bottom stays open on the left, where the battery leads come out
+  sketch rail_plan on xz(2 mm) {
+    right_fence = rect(1.5 mm, 44 mm, center: [3.05 mm, 36.4 mm])
+    top_fence = rect(31.5 mm, 1.5 mm, center: [-12.2 mm, 57.55 mm])
+    left_fence = rect(1 mm, 41 mm, center: [-28.7 mm, 36.9 mm])
+    stop = rect(4 mm, 1.6 mm, center: [1.8 mm, 15.1 mm])
+    foot_left = rect(1.5 mm, 5.5 mm, center: [-21.65 mm, 5.3 mm])
+    foot_right = rect(1.5 mm, 5.5 mm, center: [21.65 mm, 5.3 mm])
+    foot_right_side = rect(5.7 mm, 1.3 mm, center: [25.85 mm, 9.75 mm])
+    head_left = rect(1.5 mm, 5.5 mm, center: [-21.65 mm, 90.6 mm])
+    head_right = rect(1.5 mm, 5.5 mm, center: [21.65 mm, 90.6 mm])
+    head_left_side = rect(5.7 mm, 1.3 mm, center: [-25.85 mm, 86.2 mm])
+    dial_ledge = rect(2.5 mm, 8 mm, center: [19.55 mm, 76 mm])
+    right_ledge = rect(1.5 mm, 26.4 mm, center: [28.4 mm, 51 mm])
+    left_ledge = rect(1.5 mm, 22 mm, center: [-28.4 mm, 71 mm])
+  }
+  rails = extrude(rail_plan, 1.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(sheet.start, at: [0, 48 mm])
+}
