@@ -38,8 +38,6 @@ One USB-C port does both jobs: charging, or wired earphones. Never both at once.
 | [`newest_mp3_v5_4/`](newest_mp3_v5_4/) | **The current version.** Open `mp3_v5_4.kicad_pro` in KiCad 10 |
 | [`newest_mp3_v5_4/order/`](newest_mp3_v5_4/order/) | Factory files, parts list, assembly sheet and the schematic as a PDF. Start with [`READ_FIRST.txt`](newest_mp3_v5_4/order/READ_FIRST.txt) |
 | [`newest_mp3_v5_4/3d_model/`](newest_mp3_v5_4/3d_model/) | The case with everything in it. `mp3_player.step` opens in Fusion, FreeCAD and most other CAD programs |
-| [`mp3/`](mp3/) | The first schematic and board. Kept for history, don't build this one |
-| [`footprint.pretty/`](footprint.pretty/) | Footprints for the first version |
 
 ## The case
 
