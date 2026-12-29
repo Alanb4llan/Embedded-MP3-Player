@@ -4,7 +4,7 @@ A credit-card-sized MP3 player that snaps onto the back of a MagSafe phone. It p
 
 > **Not built or tested yet.** The design has only been checked on a computer. The battery and charging circuit must be checked by a qualified person before anything is ordered or built.
 
-![The case, front and back](newest_mp3_v5_4/images/case.png)
+![The case, front and back](MP3/images/case.png)
 
 ## What's inside
 
@@ -27,17 +27,17 @@ One USB-C port does both jobs: charging, or wired earphones. Never both at once.
 
 58 x 91 mm, 2 layers, **1.0 mm thick**. All parts sit on the front.
 
-![The circuit board, front](newest_mp3_v5_4/images/board_front.png)
+![The circuit board, front](MP3/images/board_front.png)
 
-[See what each trace does, in colour](newest_mp3_v5_4/mp3_v5_4_trace_colors.png)
+[See what each trace does, in colour](MP3/mp3_v5_4_trace_colors.png)
 
 ## Files
 
 | Where | What |
 |---|---|
-| [`newest_mp3_v5_4/`](newest_mp3_v5_4/) | **The current version.** Open `mp3_v5_4.kicad_pro` in KiCad 10 |
-| [`newest_mp3_v5_4/order/`](newest_mp3_v5_4/order/) | Factory files, parts list, assembly sheet and the schematic as a PDF. Start with [`READ_FIRST.txt`](newest_mp3_v5_4/order/READ_FIRST.txt) |
-| [`newest_mp3_v5_4/3d_model/`](newest_mp3_v5_4/3d_model/) | The case with everything in it. `mp3_player.step` opens in Fusion, FreeCAD and most other CAD programs |
+| [`MP3/`](MP3/) | **The current version.** Open `mp3_v5_4.kicad_pro` in KiCad 10 |
+| [`MP3/order/`](MP3/order/) | Factory files, parts list, assembly sheet and the schematic as a PDF. Start with [`READ_FIRST.txt`](MP3/order/READ_FIRST.txt) |
+| [`MP3/3d_model/`](MP3/3d_model/) | The case with everything in it. `mp3_player.step` opens in Fusion, FreeCAD and most other CAD programs |
 
 ## The case
 
