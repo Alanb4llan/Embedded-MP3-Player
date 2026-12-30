@@ -1,0 +1,320 @@
+{
+ "title": "Build it",
+ "about": "How it goes together, step by step",
+ "show": "build",
+ "format": "4.162",
+ "inputs": [
+  "front.depth = 11 mm",
+  "back.width = 63 mm",
+  "back.tall = 96 mm",
+  "back.corner_r = 7 mm",
+  "front.insert_hole = 3.1 mm"
+ ],
+ "steps": [
+  {
+   "title": "Press the four inserts into the front",
+   "note": "The iron and the brass get hot enough to burn. Hold the shell on the table, not in your hand.\nSet the iron to about 230 °C and rest an insert on its hole.\nLet the heat sink it in slowly and straight, until it is level with the plastic.\nLet it cool, then try a screw by hand.",
+   "moves": [
+    {
+     "add": "inserts",
+     "on": "front",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Glue the magnets into the back",
+   "note": "Magnets snap together and pinch. Keep them away from pacemakers and bank cards.\nHold the ring to your phone first, and mark the side that pulls. That side goes down, toward the phone.\nMeasure that ring and bar lie level in their pockets. Then glue them with a thin film of epoxy.",
+   "moves": [
+    {
+     "add": [
+      "magnets",
+      "magnet_bar"
+     ],
+     "on": "back",
+     "from": "-y",
+     "up": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue the battery tray over the magnets",
+   "note": "Brush epoxy on the floor all the way round, but not on the four corner posts.\nPress the tray flat, wipe off what comes out, and put a book on it until the glue is hard.\nNo magnet edge or hard glue may stick up where the battery will lie.",
+   "moves": [
+    {
+     "add": "liner",
+     "on": "back",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Solder the USB-C socket",
+   "note": "Start with a board that has all its small parts soldered on.\nWork with good air, wear glasses when you solder or cut, and wash your hands afterwards.\nPush its pegs into the holes and hold it flat.\nSolder the shell's legs first, then the row of thin legs with flux and very little solder.\nIn the microscope, look for solder between the thin legs. This is the most common fault.",
+   "moves": [
+    {
+     "add": "usb",
+     "on": "board",
+     "from": "-y",
+     "up": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Solder the memory card holder",
+   "note": "The opening faces the board's right edge.\nHold it with one corner, check that it is flat and straight, then solder the rest.\nUse the iron, so the plastic does not melt. Keep solder out of the slot.",
+   "moves": [
+    {
+     "add": "card",
+     "on": "board",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Solder the ESP32 module",
+   "note": "The end with the tiny antenna socket points down, toward the USB edge. Leave that socket empty.\nSolder one corner, line up both rows, then solder the opposite corner and the rest.\nIf the board has a big pad underneath, put a little paste there first and warm it with hot air.\nCheck every leg in the microscope.",
+   "moves": [
+    {
+     "add": "radio",
+     "on": "board",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Solder the thumbwheel",
+   "note": "Push its two small pegs into the board's holes. The wheel lies in the cut-out at the right edge.\nUse the iron, quickly, and keep flux out of the wheel.\nTilt it up and down and press it in. It should spring back each time.",
+   "moves": [
+    {
+     "add": [
+      "encoder",
+      "crown"
+     ],
+     "on": "board",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Get the screen ready",
+   "note": "Unscrew the four brass legs.\nTake off the plug socket on its back with hot air. Go slowly and shield the glass, since heat ruins it.\nTry the screen on the spacer. It should lie flat with nothing touching the board under it.\nMeasure its thickness without pins. If it is over 3.1 mm, stop, since the front may press on the glass.",
+   "show": [
+    "screen"
+   ]
+  },
+  {
+   "title": "Lay the spacer and screen on",
+   "note": "The spacer's open side faces up, toward the row of seven holes.\nLay the screen on it with its own seven holes over those in the board.\nHold both with a strip of Kapton tape.",
+   "moves": [
+    {
+     "add": "spacer",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "screen",
+     "on": "spacer",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Solder the seven screen pins",
+   "note": "Pull seven pins out of the pin strip. The black plastic is too thick for the gap.\nPut them through both boards and solder both ends.\nCut them short on both sides, at most 1 mm, and wear glasses since the ends fly.\nFeel for sharp points on the back, and file them down.",
+   "do": {
+    "tool": "soldering_iron",
+    "does": "add",
+    "on": "board.joints",
+    "where": "z > 80 mm",
+    "up": "+y"
+   },
+   "show": [
+    "board",
+    "screen"
+   ]
+  },
+  {
+   "title": "Test the board before the battery",
+   "note": "A mistake in this circuit can make the battery catch fire. Have someone at the lab check the charging, fuse and heat sensor parts first.\nWith no power, measure from TP7 (ground) to TP3, TP4, TP5 and TP6. A steady beep is a short: fix it first.\nAcross J2 it should be very roughly 200k. If not, check R27.\nGive J1 3.8 V from a lab supply, limited to 200 mA, plus to the square hole. Hold the wheel in: TP5 should show 3.3 V.\nWith software that turns the earphone power on, TP6 should show about 5.2 V. Connect no EarPods if it is missing or over 5.5 V.\nDisconnect everything.",
+   "show": [
+    "board"
+   ]
+  },
+  {
+   "title": "Check that it refuses to charge",
+   "note": "No battery and no lab supply. Ask the lab staff to go through this test with you.\nPut a 100 ohm, 1 W resistor across J1, and a multimeter over it.\nPlug in USB. With no heat sensor fitted, it should not charge: J1 should stay near 0 V.\nIf it reads about 4 V, unplug it. Check R27, and connect no battery.\nUnplug USB.",
+   "show": [
+    "board"
+   ]
+  },
+  {
+   "title": "Solder the heat sensor",
+   "note": "Battery still away.\nCut the sensor's leads so it just reaches the small notch above J2, and put heat-shrink on both.\nSolder them into J2 from the front, with the joints on the back at most 1 mm high. Either way round is fine.\nMeasure across J2. The sensor alone is about 10k at room temperature, but other parts on the board can change that a little.",
+   "do": {
+    "tool": "soldering_iron",
+    "does": "add",
+    "on": "board.joints",
+    "where": "x > -13 mm and z < 20 mm",
+    "up": "+y"
+   },
+   "show": [
+    "board"
+   ]
+  },
+  {
+   "title": "Check the charging voltage",
+   "note": "Still no battery and no lab supply, and the same resistor and multimeter across J1.\nPlug in USB. J1 should now read about 4.2 V, between 4.16 and 4.23 V.\nIf it reads anything else, connect no battery, and find the fault first.\nUnplug USB and take the resistor off.",
+   "show": [
+    "board"
+   ]
+  },
+  {
+   "title": "Check the battery's plus and minus",
+   "note": "A battery that is short-circuited, bent or pierced can catch fire. Do not use one that is swollen or damaged.\nClear all metal off the bench, and have somewhere that cannot burn to put the battery.\nMeasure at its plug with the multimeter. Do not trust the wire colors.\nIt should show about 3.7 V. Mark the plus wire.",
+   "show": [
+    "battery"
+   ]
+  },
+  {
+   "title": "Solder the battery to J1",
+   "note": "The two bare wires must never touch. USB unplugged, lab supply gone.\nCut off the plug one wire at a time, and tape each end at once. Never cut both together.\nLeave 15 to 20 mm of wire. Hold the battery away from the board, with card and Kapton tape between it and the iron.\nCheck again that your marked plus wire goes to the square hole, marked +. Strip and solder that one. Only then strip and solder minus.\nMeasure J1: about 3.7 V, with plus on plus. Then cover the joints with Kapton tape.",
+   "wires": [
+    {
+     "color": [
+      "#c0282d",
+      "#222222"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "solder",
+      "attached"
+     ],
+     "from": [
+      [
+       "board",
+       "-26.8 mm",
+       "-2.85 mm",
+       "13.2 mm"
+      ],
+      [
+       "board",
+       "-22.6 mm",
+       "-2.85 mm",
+       "13.2 mm"
+      ]
+     ],
+     "to": [
+      [
+       "battery",
+       "-26 mm",
+       "-2.85 mm",
+       "15.95 mm"
+      ],
+      [
+       "battery",
+       "-23.4 mm",
+       "-2.85 mm",
+       "15.95 mm"
+      ]
+     ]
+    }
+   ],
+   "moves": [
+    {
+     "add": "battery",
+     "on": "board",
+     "from": "+y",
+     "up": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Tape the sensor to the battery",
+   "note": "Lay the battery in the board's big cut-out.\nLay the spare wire flat, clear of the battery, the corner posts and the sensor. Tape it down.\nTape the sensor to the bottom edge of the battery with Kapton tape. If it reaches, put it on the bare silver pouch, not on the end with the wires.\nIt has to touch the battery, but must not press into it.",
+   "do": {
+    "tool": "tape",
+    "does": "nothing",
+    "at": [
+     "-14.8 mm",
+     "-4.5 mm",
+     "15.5 mm"
+    ],
+    "body": "battery"
+   },
+   "show": [
+    "battery",
+    "board"
+   ]
+  },
+  {
+   "title": "Put in the memory card",
+   "note": "Copy your music to it first.\nPush it into the holder until it clicks.\nThe case covers the card, so you have to open the case to change it.",
+   "moves": [
+    {
+     "add": "memory_card",
+     "on": "card",
+     "from": "+x",
+     "up": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Lay the board and battery in",
+   "note": "Put two thin strips of double-sided tape on the tray.\nLower the board and battery together, and set the board on the four corner posts.\nThe battery lies flat inside the tray's edges, with no wire under it or under a post.\nNever press, bend or fold the cell to make it fit. If it rocks, lift it out and look.",
+   "moves": [
+    {
+     "add": "board",
+     "on": "liner",
+     "from": "-y",
+     "up": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Stay with it for the first charge",
+   "note": "Do this before the front goes on. A mistake in the charging can set the battery on fire, so stay beside it the whole time.\nPut it on a dry ceramic tile, away from anything that burns, and with no metal or phone near it.\nCharge with the USB-C cable. It should take about 245 mA, and stop when the battery reaches 4.20 V.\nIf it gets hot, swells or smells, pull the cable if you can, and move away.\nUnplug it when it is full.",
+   "show": [
+    "board",
+    "battery"
+   ]
+  },
+  {
+   "title": "Put the front on",
+   "note": "Lower it straight down over the USB socket and wheel, until the edges meet all round.\nIt should close with no force. If it does not, open it and look for a wire in the way.\nTilt the wheel and look through the window before you go on.",
+   "moves": [
+    {
+     "add": "front",
+     "on": "back",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Drive in the four screws",
+   "note": "Use only M2 x 8 countersunk screws. Hold the case shut and turn it over.\nStart all four by hand, then tighten them crosswise with two fingers.\nStop when the heads are level with the back. More force pulls the inserts loose.",
+   "moves": [
+    {
+     "add": "screws",
+     "on": "back",
+     "from": "+y",
+     "up": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Listen for the first time",
+   "note": "Plug in the EarPods with the buds out of your ears, and set the lowest volume.\nStart a song, and only then put them in.\nDo not sit on the player or keep it in a back pocket, since that can press on the battery.\nIf the case cracks, stop using it, and keep loose magnets away from children.",
+   "show": [
+    "crown"
+   ]
+  }
+ ]
+}

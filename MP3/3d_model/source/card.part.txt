@@ -3,12 +3,12 @@ part "microSD holder" {
   material "304 stainless"
   color "#b9bdc1"
   bought
-  designation "Shouhan TF-CARD H1.8 push-push microSD holder, Electrokit 41003019"
+  designation "Wurth 693071030811 push-push microSD holder, 15.35 x 13.8 x 1.3 mm"
   // Sizes from the maker's drawing
-  sketch plan on xz(4.6 mm) { outline = rect(14.5 mm, 14.7 mm, center: [19.6 mm, 50.95 mm]) }
-  socket = extrude(plan, 1.8 mm)
+  sketch plan on xz(4.6 mm) { outline = rect(15.35 mm, 13.8 mm, center: [19.705 mm, 50.8 mm]) }
+  socket = extrude(plan, 1.3 mm)
   // Mouth of the holder. The closed case wall keeps the card in
-  sketch slot_plan on yz(26.85 mm) { slot = rect(0.9 mm, 11.2 mm, center: [-5.75 mm, 50 mm]) }
-  card_way = cut(slot_plan, depth: 25.6 mm, both: true)
+  sketch slot_plan on yz(27.38 mm) { slot = rect(0.9 mm, 11.2 mm, center: [-5.3 mm, 50.08 mm]) }
+  card_way = cut(slot_plan, depth: 26.6 mm, both: true)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

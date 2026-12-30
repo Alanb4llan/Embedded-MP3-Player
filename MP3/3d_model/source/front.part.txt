@@ -27,6 +27,11 @@ part "Front shell" {
   // Room for the parts on the board
   sketch room_plan on xz(inside) { room = rect(width - 4 mm, tall - 4 mm, center: [0, tall / 2], corner: r - 2 mm) }
   room = cut(room_plan, depth: inside - seam)
+  // Shallow pocket in the side wall, level with the memory card's end
+  // why: a clicked-in card can stick out to 0.3 from the wall, too close for a print. The slope prints without support and keeps the wall thick beside the tongue
+  param card_pocket: length = 0.6 mm in 0.4..0.6 mm "Memory card pocket depth"
+  sketch card_pocket_plan on xy(56.6 mm) { pocket = polygon([[29.4 mm, -4.1 mm], [29.5 mm + card_pocket, -4.2 mm - card_pocket], [29.5 mm + card_pocket, -6.4 mm], [29.4 mm, -6.4 mm]]) }
+  card_pocket_cut = cut(card_pocket_plan, depth: 13 mm)
   // Extra thickness over the battery, 2.5 in all, joined to the side wall and both bars
   // why: stiffer under a hard press, and still over 1 clear of the battery
   param battery_front: length = 2.5 mm in 1.75..2.75 mm "Front thickness over battery"
