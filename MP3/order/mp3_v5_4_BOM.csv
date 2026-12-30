@@ -1,33 +1,33 @@
-﻿On board as,Used,Buy,Part,Shop,Article / part number,School may have it
-J5,1,1,"1.3"" OLED Waveshare 1.3inch OLED Module (C), SH1107",Electrokit,41024144,
-SW1,1,1,Thumbwheel switch XKB TM-2011 (Navigeringsswitch 3-vägs),Electrokit,41035343,
-J4,1,2,microSD holder,Electrokit,41003019,
-U1,1,1,ESP32-S3-WROOM-1-N16R8,Electrokit,41023851,
-J1,1,1,LiPo battery 3.7 V 550 mAh LP503040,Electrokit,41033094,
-J3,1,2,USB-C socket 16-pin,Electrokit,41021037,
-U2,1,2,Charger BQ21040DBVR,Electrokit,41035505,
-U6 U9,2,2,3.3 V regulator MCP1700T-3302E/TT,Electrokit,41010336,
-U7,1,2,USBLC6-2SC6,Electrokit,41004829,
-F1,1,3,"Polyswitch 1206L075/16WR, 0.75 A hold",Mouser or DigiKey,1206L075/16WR (1206L075THYR also works),
-J2,1,3,Thermistor NTC 10k B3950 MF52A,Electrokit,41035593,
-Q1 Q2 Q6,3,10,AO3401A,Electrokit,41038454 (10-pack minimum),yes
-Q3 Q4 Q5,3,25,2N7002,Electrokit,40327002,yes
-D1,1,25,BAT54C,Electrokit,41036366,yes
-D2,1,25,SS14,Electrokit,41035628,yes
-D3,1,20,LED 0603 red,Electrokit,40307530,yes
-R3 R4,2,10,5.1k 0603,Electrokit,41023319,yes
-R25,1,10,8.2k 0603,Electrokit,40817382,yes
-R19 R20 R27,3,10,220k 0603,Electrokit,40817522,yes
-R5 R6 R14 R15 R16 R17 R18 R24 R28 R29,10,20,22k 0603,Electrokit,40817422,yes
-R1 R2,2,10,2.2k 0603,Electrokit,40817322,yes
-R7 R8 R9 R10 R11 R12 R13 R21 R22 R23,10,20,100k 0603,Electrokit,40817510,yes
-C10 C12 C15 C16 C17 C18,6,10,100nF 0603,Electrokit,40502307,yes
-C1 C2 C4 C13,4,5,1uF 16V 0603,Electrokit,40502319,yes
-C3 C5 C6 C7 C8 C9 C11 C14 C19 C20 C21,11,20,10uF 10V 0603,Electrokit,40502325,yes
-(screen pins),1,1,Pin header 2.54 mm 1x40,Electrokit,41001167,yes
-(case),4,6,M2 heat-set insert Bossard BN1054,Electrokit,41036086,
-(case),4,25,M2x8 countersunk screw (Phillips),Electrokit,41013910,yes
-U4,1,2,"5 V step-up chip MCP1640T-I/CHY (SOT-23-6, one spare)",Mouser or DigiKey,MCP1640T-I/CHY or MCP1640BT-I/CHY (NOT the C or D versions),
-L1,1,1,Coil 4.7 uH 3.8x3.8 mm Wurth WE-TPC,"Mouser, DigiKey or Wurth",744031004,
-SW2 SW3,2,3,"Small push button 3 x 2.5 x 1.6 mm, Omron B3U-1000P (one spare)",DigiKey or Mouser,B3U-1000P (NOT the -B version),
-(test lead),1,1,"BEC plug set, male and female (optional, only for testing with the case open)",Electrokit,41013949,
+﻿On board as,Used per player,Needed for 3,From own stock,Buy for 3,Part,Shop,Article / part number,Note
+J5,1,3,0,3,"1.3"" OLED Waveshare 1.3inch OLED Module (C), SH1107",Electrokit,41024144,
+SW1,1,3,0,3,Thumbwheel switch XKB TM-2011 (Navigeringsswitch 3-vägs),Electrokit,41035343,
+J4,1,3,3,0,microSD holder Wurth 693071030811,Lukas gets it free,693071030811,3 needed. The Electrokit holder 41003019 does not fit this board
+U1,1,3,0,3,ESP32-S3-WROOM-1U-N16R8 (no built-in antenna),Electrokit,41023852,
+J1,1,3,0,3,LiPo battery 3.7 V 550 mAh LP503040,Electrokit,41033094,
+J3,1,3,0,3,USB-C socket 16-pin,Electrokit,41021037,
+U2,1,3,0,3,Charger BQ21040DBVR,Electrokit,41035505,
+U6 U9,2,6,0,6,3.3 V regulator MCP1700T-3302E/TT,Electrokit,41010336,
+U7,1,3,3,0,USBLC6-2SC6,Own stock,41004829,4 in stock
+F1,1,3,0,4,"Polyswitch 1206L075/16WR, 0.75 A hold",Mouser or DigiKey,1206L075/16WR (1206L075THYR also works),
+J2,1,3,0,3,Thermistor NTC 10k B3950 MF52A,Electrokit,41035593,
+Q1 Q2 Q6,3,9,0,10,AO3401A,Electrokit,41038454 (10-pack minimum),"4 in stock, 9 needed; 10-pack is the minimum"
+Q3 Q4 Q5,3,9,0,25,2N7002,Electrokit,40327002,
+D1,1,3,0,25,BAT54C,Electrokit,41036366,
+D2,1,3,0,25,SS14,Electrokit,41035628,
+D3,1,3,0,0,LED 0603 red,Electrokit,40307530,Lukas: do not buy. Optional charging light; the player works without it
+R3 R4,2,6,0,10,5.1k 0603,Electrokit,41023319,Count own stock first; buy less if you have them
+R25,1,3,0,10,8.2k 0603,Electrokit,40817382,
+R19 R20 R27,3,9,0,10,220k 0603,Electrokit,40817522,
+R5 R6 R14 R15 R16 R17 R18 R24 R28 R29,10,30,0,30,22k 0603,Electrokit,40817422,
+R1 R2,2,6,0,10,2.2k 0603,Electrokit,40817322,
+R7 R8 R9 R10 R11 R12 R13 R21 R22 R23,10,30,0,30,100k 0603,Electrokit,40817510,Count own stock first; buy less if you have them. R12 and R13 must be 1%
+C10 C12 C15 C16 C17 C18,6,18,0,20,100nF 0603,Electrokit,40502307,Count own stock first; buy less if you have them
+C1 C2 C4 C13,4,12,0,15,1uF 16V 0603,Electrokit,40502319,Count own stock first; buy less if you have them
+C3 C5 C6 C7 C8 C9 C11 C14 C19 C20 C21,11,33,0,40,10uF 10V 0603,Electrokit,40502325,Count own stock first; buy less if you have them
+(screen pins),1,3,3,0,Pin header 2.54 mm 1x40,Own stock,41001167,"Lukas already has it (7 pins per player, 21 in all)"
+(case),4,12,0,12,M2 heat-set insert Bossard BN1054,Electrokit,41036086,
+(case),4,12,0,25,M2x8 countersunk screw (Phillips),Electrokit,41013910,
+U4,1,3,0,4,5 V step-up chip MCP1640T-I/CHY (SOT-23-6),Mouser or DigiKey,MCP1640T-I/CHY or MCP1640BT-I/CHY (NOT the C or D versions),
+L1,1,3,0,3,Coil 4.7 uH 3.8x3.8 mm Wurth WE-TPC,"Mouser, DigiKey or Wurth",744031004,
+SW2 SW3,2,6,0,0,"Small push button 3 x 2.5 x 1.6 mm, Omron B3U-1000P",DigiKey or Mouser,B3U-1000P (NOT the -B version),"Left out: touch the pads together when loading software (SW2 = RESET, SW3 = BOOT)"
+(test lead),1,1,0,1,"BEC plug set, male and female (optional, only for testing with the case open)",Electrokit,41013949,"Optional, one is enough"

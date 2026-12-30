@@ -6343,7 +6343,7 @@
 		(effects (font (size 1.7 1.7) (color 70 70 70 1)) (justify left))
 		(uuid "3890eb88-db2b-5045-a5b1-7933a646b0f1")
 	)
-	(text "ESP32-S3-WROOM-1-N16R8"
+	(text "ESP32-S3-WROOM-1U-N16R8"
 		(exclude_from_sim no)
 		(at 229.87 271.272 0)
 		(effects (font (size 1.27 1.27) (color 0 100 100 1)) (justify left))
@@ -13227,11 +13227,11 @@
 			(at 213.614 214.376 0)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "ESP32-S3-WROOM-1-N16R8"
+		(property "Value" "ESP32-S3-WROOM-1U-N16R8"
 			(at 226.06 241.3 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Footprint" "RF_Module:ESP32-S3-WROOM-1"
+		(property "Footprint" "RF_Module:ESP32-S3-WROOM-1U"
 			(at 226.06 241.3 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -14080,11 +14080,11 @@
 			(at 370.84 235.204 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Value" "microSD push-push (Electrokit 41003019)"
+		(property "Value" "microSD push-push (Wurth 693071030811)"
 			(at 370.84 226.06 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Footprint" "mp3_v5:TF_CARD_H1.8"
+		(property "Footprint" "mp3_v5:microSD_Wurth_693071030811"
 			(at 370.84 226.06 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
